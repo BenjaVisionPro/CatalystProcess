@@ -1,10 +1,62 @@
-# Catalyst Process BPM
+# Catalyst Process
 
-Native BPMN model editing through Foundation Magritte and Atelier, with separate older design/compiler/runtime packages.
+Catalyst Process is for Smalltalk developers who want to model workflows and
+build tools for editing them directly. It combines a BPMN object model with
+Foundation's Magritte forms and Atelier workspace, plus packages for process
+definitions, execution, and Runtime automation. It is a useful starting point
+for workflow-driven applications; complete BPMN conformance and production
+deployment still need qualification for the behaviour you use.
 
-Start with the [Foundation Atelier and Process AI handover](process/FOUNDATION-ATELIER-PROCESS-AI-HANDOVER.md) for the source map, transaction and rendering contracts, verified capabilities, audit findings and test evidence. The September 10 Word handover in `process/` is a matching reading copy.
+## Features
 
-Metacello and Rowan load specifications are present; their coverage differs. See the handover before choosing a load route.
+- BPMN model objects for processes, tasks, events, gateways, sequence/message
+  flows, participants, lanes, and data associations.
+- Atelier editing operations for adding, moving, connecting, and organising
+  process elements, with assessments before model changes.
+- Magritte descriptions and GT views for inspecting and editing process models.
+- Design, source, definition, and execution packages with explicit activity
+  states and models for messages, signals, timers, loops, and compensation.
+- Runtime automation and service integration packages.
+- Marketplace, operational release, design licensing, and tenant lifecycle
+  models, with separate GT tooling. These are application models rather than
+  a claim of an operating public marketplace.
+
+The repository contains both the newer native BPMN editing work and older
+design/execution packages. Their presence does not mean every model element
+has a fully integrated, deployed execution path.
+
+## Installation
+
+Install Catalyst through [BVC](https://github.com/BenjaVisionPro/bvc#install).
+With BVC installed, create and launch a local development project:
+
+```sh
+bvc init MyCatalystProject
+cd MyCatalystProject
+bvc run
+```
+
+BVC builds and launches the GT/Pharo DevKit without starting a GemStone deployment.
+Your project's BVC configuration selects the components and startup packages.
+Package-loading details below describe development inside that environment.
+
+## Package loading
+
+BVC is the environment installation route. Metacello and Rowan describe package
+loading within that environment; their package coverage differs. The
+`BaselineOfCatalystProcess` baseline includes an `atelier` group for editing
+and GT examples, and depends on Catalyst Foundation and Runtime.
+
+## Architecture and development
+
+The repository includes dated architecture and execution handovers:
+
+- [Process architecture, 20 September 2026](process/Catalyst-Process-Architecture-2026-09-20.docx)
+- [Execution sprint handover, 21 September 2026](process/Catalyst-Process-Execution-Sprint-Handover-2026-09-21-current.docx)
+
+These are design/development records, not a current production certification.
+The `BVC-BPM-Examples`, `BVC-BPM-GT-Examples`, and `BVC-BPM-Tests` packages
+provide entry points for checking the areas your application depends on.
 
 ## License
 
