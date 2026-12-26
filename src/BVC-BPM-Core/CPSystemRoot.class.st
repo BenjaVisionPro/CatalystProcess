@@ -220,11 +220,11 @@ CPSystemRoot >> addProcessInstance: aProcessInstance [
 
 { #category : 'adding' }
 CPSystemRoot >> addProcessExecution: aProcessExecution [
-	| identifier |
+	| executionId |
 	aProcessExecution ifNil: [ self error: 'A Process execution is required.' ].
-	identifier := aProcessExecution executionIdentifier.
-	identifier ifNil: [ self error: 'A Process execution requires an execution identifier.' ].
-	(processExecutions anySatisfy: [ :each | each executionIdentifier = identifier ]) ifTrue: [
+	executionId := aProcessExecution executionIdentifier.
+	executionId ifNil: [ self error: 'A Process execution requires an execution identifier.' ].
+	(processExecutions anySatisfy: [ :each | each executionIdentifier = executionId ]) ifTrue: [
 		self error: 'A Process execution with this identifier is already registered.' ].
 	processExecutions add: aProcessExecution.
 	^ aProcessExecution
